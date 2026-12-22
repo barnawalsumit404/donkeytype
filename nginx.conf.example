@@ -1,0 +1,20 @@
+# For your own VPS. Put this in /etc/nginx/sites-available/donkeytype, then run:
+#   sudo certbot --nginx -d donkeytype.com -d www.donkeytype.com
+# certbot adds the HTTPS part for you.
+server {
+    listen 80;
+    server_name donkeytype.com www.donkeytype.com;
+
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        # these two lines make WebSockets (live racing) work
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 86400;
+    }
+}
