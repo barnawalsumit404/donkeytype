@@ -78,7 +78,7 @@ function snapshot(r) {
     state: r.state,
     hostId: r.hostId,
     round: r.round,
-    players: [...r.players.values()].map(p => ({ id: p.id, name: p.name, p: p.p, w: p.w, f: p.f }))
+    players: [...r.players.values()].map(p => ({ id: p.id, name: p.name, p: p.p, w: p.w, f: p.f, col: p.col }))
   };
 }
 const mark = r => { r.dirty = true; };
@@ -119,7 +119,7 @@ function leaveRoom(socket) {
 function addPlayer(socket, r, name) {
   socket.join(r.code);
   socket.data.code = r.code;
-  r.players.set(socket.id, { id: socket.id, name: cleanName(name), c: 0, p: 0, w: 0, f: null });
+  r.players.set(socket.id, { id: socket.id, name: cleanName(name), col: r.nextCol++ % 8, c: 0, p: 0, w: 0, f: null });
 }
 
 io.on('connection', socket => {
@@ -138,7 +138,7 @@ io.on('connection', socket => {
     if (rooms.size >= MAX_ROOMS) return ack({ error: 'The server is busy, try again in a moment.' });
     const code = newCode();
     if (!code) return ack({ error: 'Could not create a room, try again.' });
-    const r = { code, hostId: socket.id, players: new Map(), state: 'lobby', words: [], total: 0, goAt: 0, round: 0, dirty: true };
+    const r = { code, hostId: socket.id, players: new Map(), state: 'lobby', words: [], total: 0, goAt: 0, round: 0, nextCol: 0, dirty: true };
     rooms.set(code, r);
     addPlayer(socket, r, d && d.name);
     ack({ code, host: true });
