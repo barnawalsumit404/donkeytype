@@ -424,14 +424,14 @@ function show(r,msg){
   $('#a4').onclick=()=>{const h=$('#whist');if(h.style.display==='none'){h.innerHTML=T.words.slice(0,T.cur+1).map((w,i)=>{const y=T.typed[i];return i<T.cur&&y===w?`<span class="okw">${esc(w)}</span>`:y?`<span class="now">${esc(w)}</span>`:`<span>${esc(w)}</span>`}).join(' ');h.style.display='block'}else h.style.display='none'};
   [...res.querySelectorAll('.acts button')].forEach(b=>b.addEventListener('click',()=>b.blur()));
 }
-const SOUNDS=[['off','no sound'],['nk creams','creamy mechanical thock, like the real switch'],['cherry blue','sharp click-clack'],['cherry brown','soft tactile bump'],['holy panda','poppy, deep thock'],['topre','soft, deep thud'],['buckling spring','loud old-school clack'],['alps','crisp and clicky'],['click','light mechanical click'],['thock','deep, creamy keyboard thock'],['typewriter','old-school typewriter'],['bubble','soft rising bubbles'],['pop','quick little pops'],['beep','short clean beeps'],['retro','8-bit chiptune blips'],['laser','sci-fi zaps'],['drum','kick drum, snare on space'],['piano','notes climbing a scale'],['marimba','wooden marimba notes'],['bell','ringing bells']];
+const SOUNDS=[['off','no sound'],['nk creams','creamy mechanical thock, like the real switch'],['cherry blue','sharp click-clack'],['cherry brown','soft tactile bump'],['holy panda','poppy, deep thock'],['topre','soft, deep thud'],['buckling spring','loud old-school clack'],['alps','crisp and clicky'],['frost click','crisp, bright mechanical click'],['ruby thock','smooth linear switch with a rounded thock'],['chestnut bump','warm, muted tactile bump'],['midnight thock','deep, dark mechanical thock'],['alpine pop','bright, snappy pop'],['onyx glide','soft, low-pitched linear tap'],['glacier glide','airy, light mechanical tap'],['cream clack','soft, creamy clack'],['click','light mechanical click'],['thock','deep, creamy keyboard thock'],['typewriter','old-school typewriter'],['bubble','soft rising bubbles'],['pop','quick little pops'],['beep','short clean beeps'],['retro','8-bit chiptune blips'],['laser','sci-fi zaps'],['drum','kick drum, snare on space'],['piano','notes climbing a scale'],['marimba','wooden marimba notes'],['bell','ringing bells']];
 if(!SOUNDS.some(x=>x[0]===S.sound))S.sound='off';
 let AC=null,NB=null,note=0;
 function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();const n=Math.floor(AC.sampleRate*.12),b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;NB=b}catch(e){AC=null}}if(AC&&AC.state==='suspended')AC.resume();return AC}
 function tone(type,f1,f2,dur,vol){const c=AC,t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+dur+.02)}
 function nz(dur,vol,hp,lp){const c=AC,t=c.currentTime,s=c.createBufferSource(),g=c.createGain(),h=c.createBiquadFilter();s.buffer=NB;h.type=lp?'lowpass':'highpass';h.frequency.value=lp||hp;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(h);h.connect(g);g.connect(c.destination);s.start(t);s.stop(t+dur)}
 const PENTA=[523,587,659,784,880,1047,1175,1319];
-const MECH=['nk creams','cherry blue','cherry brown','holy panda','topre','buckling spring','alps'];
+const MECH=['nk creams','cherry blue','cherry brown','holy panda','topre','buckling spring','alps','frost click','ruby thock','chestnut bump','midnight thock','alpine pop','onyx glide','glacier glide','cream clack'];
 function nzb(d,v,f,q,dl=0){const c=AC,t=c.currentTime+dl,s=c.createBufferSource(),g=c.createGain(),h=c.createBiquadFilter();s.buffer=NB;h.type='bandpass';h.frequency.value=f;h.Q.value=q;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(h);h.connect(g);g.connect(c.destination);s.start(t);s.stop(t+d+.01)}
 function tn(type,f1,f2,d,v,dl=0){const c=AC,t=c.currentTime+dl,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.02)}
 function mech(k,sp){
@@ -445,6 +445,14 @@ function mech(k,sp){
     case'buckling spring':nzb(.008,.6,5200,2);tn('square',1750*j,1700,.02,.04,.004);nzb(.06,.45,1800*m,.9,.006);tn('sine',300*j*m,150*m,.07,.3,.01);break;
     case'holy panda':nzb(.01,.3,3600,1);tn('sine',300*j*m,170*m,.045,.55,.003);tn('triangle',620*j*m,320*m,.03,.12,.002);break;
     case'alps':nzb(.014,.55,4000,2);tn('square',2200*j,1400,.012,.04);tn('sine',420*j*m,260*m,.04,.25,.006);break;
+    case'frost click':nzb(.009,.5,5200,1.8);tn('square',2100*j,1250,.014,.055,.002);tn('sine',280*j*m,150*m,.045,.28,.009);break;
+    case'ruby thock':nzb(.012,.22,2800,1.1);tn('sine',205*j*m,88*m,.075,.52,.003);nzb(.045,.16,750*m,1,.005);break;
+    case'chestnut bump':nzb(.012,.2,2100,1);tn('triangle',235*j*m,115*m,.06,.42,.003);nzb(.035,.14,1100*m,1.2,.004);tn('sine',390*j*m,240*m,.025,.08,.008);break;
+    case'midnight thock':nzb(.014,.14,1500,.8);tn('sine',125*j*m,48*m,.11,.62,.003);nzb(.07,.16,420*m,.8,.006);break;
+    case'alpine pop':nzb(.008,.42,4300,1.4);tn('sine',520*j*m,250*m,.035,.34,.002);tn('triangle',760*j*m,400*m,.025,.12,.006);break;
+    case'onyx glide':nzb(.009,.12,1900,.8);tn('sine',165*j*m,82*m,.065,.36,.003);nzb(.035,.1,550*m,.9,.004);break;
+    case'glacier glide':nzb(.018,.18,3600,1);tn('sine',250*j*m,135*m,.055,.22,.004);nzb(.035,.07,1700*m,1.2,.006);break;
+    case'cream clack':nzb(.01,.27,3000,1.1);tn('sine',220*j*m,105*m,.07,.43,.003);nzb(.038,.17,1000*m,1.1,.005);tn('triangle',430*j*m,250*m,.028,.09,.009);break;
   }
 }
 function playUp(){if(!AC||!MECH.includes(S.sound))return;const k=S.sound;if(k==='topre')tn('sine',120,90,.04,.12);else nzb(.012,(k==='cherry blue'||k==='alps')?.3:.14,k==='buckling spring'?2600:4200,1.2)}
