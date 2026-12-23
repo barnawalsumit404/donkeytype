@@ -86,9 +86,12 @@ It can take a few minutes up to a few hours to start working.
 server.js              the server
 words.js               the word list used for races
 public/index.html      the whole website
+public/sounds/         recorded sound effects used by the website
 tests/smoke.js         automatic check of the race server
 Dockerfile             for Railway, Fly.io or any Docker host
 render.yaml            for Render
 nginx.conf.example     for your own server
 .env.example           the optional settings
 ```
+
+`public/sounds/freesound_community-mechanical-keyboard-44701.mp3` is the [Pixabay Mechanical Keyboard sound effect](https://pixabay.com/sound-effects/film-special-effects-mechanical-keyboard-44701/), used under the [Pixabay Content License](https://pixabay.com/service/license-summary/).
